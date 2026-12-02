@@ -4,7 +4,6 @@ import assortment_of_things.abyss.AbyssUtils
 import assortment_of_things.abyss.entities.AbyssSensorEntity
 import assortment_of_things.abyss.entities.light.AbyssalLightsource
 import assortment_of_things.abyss.items.AbyssalSurveyData
-import assortment_of_things.abyss.misc.AbyssTags
 import assortment_of_things.abyss.procgen.biomes.BaseAbyssBiome
 import assortment_of_things.abyss.terrain.BaseFogTerrain
 import assortment_of_things.abyss.terrain.terrain_copy.OldNebulaEditor
@@ -16,6 +15,7 @@ import com.fs.starfarer.api.campaign.SectorEntityToken
 import com.fs.starfarer.api.campaign.StarSystemAPI
 import com.fs.starfarer.api.impl.campaign.DerelictShipEntityPlugin
 import com.fs.starfarer.api.impl.campaign.DerelictShipEntityPlugin.DerelictType
+import com.fs.starfarer.api.impl.campaign.rulecmd.salvage.special.ShipRecoverySpecial.ShipRecoverySpecialData
 import com.fs.starfarer.api.impl.campaign.ids.Entities
 import com.fs.starfarer.api.impl.campaign.ids.Factions
 import com.fs.starfarer.api.impl.campaign.procgen.themes.BaseThemeGenerator
@@ -146,10 +146,13 @@ object AbyssProcgenUtils {
         return entity
     }
 
-    fun createRandomDerelictAbyssalShip(system: StarSystemAPI, faction: String = "rat_abyssals", isNoLarges: Boolean = false) : SectorEntityToken{
-        var entity = createRandomDerelictShip(system, faction, isNoLarges)
-        entity.addTag(AbyssTags.ABYSS_WRECK)
-        return entity
+    fun makeStoryPointRecoverable(entity: SectorEntityToken) {
+        var plugin = (entity as CustomCampaignEntityAPI).customPlugin as DerelictShipEntityPlugin
+        var data = ShipRecoverySpecialData(null)
+        data.addShip(plugin.data.ship.clone())
+        data.storyPointRecovery = true
+        data.notNowOptionExits = true
+        Misc.setSalvageSpecial(entity, data)
     }
 
     fun createDerelictShip(system: StarSystemAPI, variant: String) : SectorEntityToken{
@@ -159,12 +162,6 @@ object AbyssProcgenUtils {
         entity.addTag(variant)
         entity.setDiscoverable(true)
 
-        return entity
-    }
-
-    fun createDerelictAbyssalShip(system: StarSystemAPI, variant: String) : SectorEntityToken {
-        var entity = createDerelictShip(system, variant)
-        entity.addTag(AbyssTags.ABYSS_WRECK)
         return entity
     }
 

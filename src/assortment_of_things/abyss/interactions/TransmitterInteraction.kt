@@ -78,6 +78,7 @@ class TransmitterInteraction : RATInteractionPlugin() {
                 drop = DropData()
                 drop.chances = 1
                 drop.group = "rat_abyss_transmitter"
+                drop.unaffectedByExtMode = true
                 dropRandom.add(drop)
 
                 drop = DropData()

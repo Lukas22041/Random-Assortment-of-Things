@@ -1,7 +1,6 @@
 package assortment_of_things.frontiers
 
 import assortment_of_things.frontiers.submarkets.SettlementStoragePlugin
-import assortment_of_things.misc.RATSettings
 import com.fs.starfarer.api.EveryFrameScript
 import com.fs.starfarer.api.Global
 import com.fs.starfarer.api.campaign.comm.CommMessageAPI
@@ -102,7 +101,7 @@ class SettlementManager(var settlement: SettlementData) : EveryFrameScript, Econ
         fleetNode.custom = MonthlyReport.FLEET
         fleetNode.tooltipCreator = report.monthlyReportTooltip
 
-        val stipend = settlement.stats.income.modifiedValue * RATSettings.frontiersIncomeMult!!
+        val stipend = settlement.stats.income.modifiedValue * FrontiersUtils.getIncomeMult()
         val stipendNode = report.getNode(fleetNode, "rat_settlement")
         stipendNode.income += stipend * f
 
@@ -127,29 +126,42 @@ class SettlementManager(var settlement: SettlementData) : EveryFrameScript, Econ
     }
 
     fun addStorageFees() {
+        if (settlement.primaryPlanet.market?.getStorageCargo() != null) return
 
-        var primStorage = settlement.primaryPlanet.market?.getStorageCargo()
-        if (primStorage == null && !settlement.hasFacility("stockpile")) {
-            var sub = settlement.settlementEntity.market.submarketsCopy.find { it.plugin is SettlementStoragePlugin }!!.plugin as SettlementStoragePlugin
-            val storageFraction = Global.getSettings().getFloat("storageFreeFraction")
+        var feeMult = 1f
+        if (settlement.hasFacility("stockpile")) feeMult = FrontiersUtils.getStockpileStorageFeeMult()
+        if (feeMult <= 0f) return
 
-            var vc = 0f
-            for (stack in sub.cargo.stacksCopy) {
-                vc += stack.size * stack.baseValuePerUnit
+        var sub = settlement.settlementEntity.market.submarketsCopy.find { it.plugin is SettlementStoragePlugin }!!.plugin as SettlementStoragePlugin
+        val storageFraction = Global.getSettings().getFloat("storageFreeFraction")
+
+        var vc = 0f
+        for (stack in sub.cargo.stacksCopy) {
+            vc += stack.size * stack.baseValuePerUnit
+        }
+
+        var vs = 0f
+        for (member in sub.cargo.mothballedShips.membersListCopy) {
+            var extMult = 1f
+            if (Misc.isExtended()) {
+                extMult *= Global.getSettings().optFloatFromArray("ext_shipBuyPriceMult", member.hullSpec.hullSize.ordinal - 2, 1f)
+                extMult *= Global.getSettings().getFloat("ext_shipStoragePriceMult")
             }
+            vs += member.baseValue * extMult
+        }
 
-            var vs = 0f
-            for (member in sub.getCargo().getMothballedShips().getMembersListCopy()) {
-                vs += member.baseValue
-            }
+        val fc: Float = (vc * storageFraction * feeMult).toInt().toFloat()
+        val fs: Float = (vs * storageFraction * feeMult).toInt().toFloat()
 
-            val fc: Float = (vc * storageFraction).toInt().toFloat()
-            val fs: Float = (vs * storageFraction).toInt().toFloat()
-
+        if (fc > 0 || fs > 0) {
             val report = SharedData.getData().currentReport
 
-            var desc = ""
-            desc = if (fc > 0 && fs > 0) {
+            var storageNode = report.getNode(MonthlyReport.STORAGE)
+            storageNode.name = "Storage"
+            storageNode.custom = MonthlyReport.STORAGE
+            storageNode.tooltipCreator = report.getMonthlyReportTooltip()
+
+            var desc = if (fc > 0 && fs > 0) {
                 "ships & cargo"
             } else if (fc > 0) {
                 "cargo"
@@ -157,27 +169,11 @@ class SettlementManager(var settlement: SettlementData) : EveryFrameScript, Econ
                 "ships"
             }
 
-            if (fc > 0 || fs > 0) {
-                var storageNode = report.getNode(MonthlyReport.STORAGE)
-                storageNode.name = "Storage"
-                storageNode.custom = MonthlyReport.STORAGE
-                storageNode.tooltipCreator = report.getMonthlyReportTooltip()
-
-                var desc = ""
-                desc = if (fc > 0 && fs > 0) {
-                    "ships & cargo"
-                } else if (fc > 0) {
-                    "cargo"
-                } else {
-                    "ships"
-                }
-
-                var mNode = report.getNode(storageNode, settlement.settlementEntity.market.getId())
-                mNode.name = settlement.settlementEntity.market.getName() + " (" + "$desc" + ")"
-                mNode.custom = settlement.settlementEntity.market
-                mNode.custom2 = MonthlyReport.STORAGE
-                mNode.upkeep = fc + fs
-            }
+            var mNode = report.getNode(storageNode, settlement.settlementEntity.market.getId())
+            mNode.name = settlement.settlementEntity.market.getName() + " ($desc)"
+            mNode.custom = settlement.settlementEntity.market
+            mNode.custom2 = MonthlyReport.STORAGE
+            mNode.upkeep = fc + fs
         }
     }
 

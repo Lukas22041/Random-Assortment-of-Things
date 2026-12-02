@@ -167,7 +167,7 @@ class SeaOfSerenity() : BaseAbyssBiome() {
                 if (entityPick != "wreck") {
                     entity = AbyssProcgenUtils.spawnEntity(system, this, entityPick)
                 } else {
-                    entity = AbyssProcgenUtils.createRandomDerelictAbyssalShip(system, wreckFaction)
+                    entity = AbyssProcgenUtils.createRandomDerelictShip(system, wreckFaction)
                 }
                 entity.setCircularOrbit(orbit.lightsource, MathUtils.getRandomNumberInRange(0f, 360f), orbit.distance, orbit.orbitDays)
             }
@@ -193,7 +193,7 @@ class SeaOfSerenity() : BaseAbyssBiome() {
             if (entityPick != "wreck") {
                 entity = AbyssProcgenUtils.spawnEntity(system, this, entityPick)
             } else {
-                entity = AbyssProcgenUtils.createRandomDerelictAbyssalShip(system, wreckFaction)
+                entity = AbyssProcgenUtils.createRandomDerelictShip(system, wreckFaction)
             }
 
             entity.setLocation(loc.x, loc.y)

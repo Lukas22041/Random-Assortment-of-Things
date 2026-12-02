@@ -177,8 +177,10 @@ class ExotechEventIntel() : BaseEventIntel() {
         }
         if (stageId == Stage.INDEBTED)
         {
-            info.addPara("Many within the faction are indebted to Amelie for her work. She will be able to from now on get better deals on equipment. The tariff when trading with Amelie is reduced to 10%%.", 0f,
-                Misc.getTextColor(), Misc.getHighlightColor(), "10%")
+            var tariff = 10
+            if (Misc.isExtended()) tariff = 25
+            info.addPara("Many within the faction are indebted to Amelie for her work. She will be able to from now on get better deals on equipment. The tariff when trading with Amelie is reduced to $tariff%%.", 0f,
+                Misc.getTextColor(), Misc.getHighlightColor(), "$tariff%")
         }
     }
 

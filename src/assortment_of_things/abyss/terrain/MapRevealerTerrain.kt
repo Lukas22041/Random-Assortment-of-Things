@@ -25,7 +25,7 @@ class MapRevealerTerrain : BaseTerrain() {
 
     }
 
-    override fun renderOnMapAbove(factor: Float, alphaMult: Float) {
+    override fun renderOnMapAbove(factor: Float, alphaMult: Float, radarMode: Boolean) {
         if (isAboveMode) {
             render(factor, alphaMult)
         }

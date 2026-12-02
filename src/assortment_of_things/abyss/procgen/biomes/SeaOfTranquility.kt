@@ -250,7 +250,7 @@ class SeaOfTranquility() : BaseAbyssBiome() {
                 if (entityPick != "wreck") {
                     entity = AbyssProcgenUtils.spawnEntity(system, this, entityPick)
                 } else {
-                    entity = AbyssProcgenUtils.createRandomDerelictAbyssalShip(system, wreckFaction, isNoLarges = true)
+                    entity = AbyssProcgenUtils.createRandomDerelictShip(system, wreckFaction, isNoLarges = true)
                 }
                 entity.setCircularOrbit(orbit.lightsource, MathUtils.getRandomNumberInRange(0f, 360f), orbit.distance, orbit.orbitDays)
             }
@@ -265,7 +265,8 @@ class SeaOfTranquility() : BaseAbyssBiome() {
             onslaught.setLocation(loc.x, loc.y)
 
             var variants = Global.getSettings().hullIdToVariantListMap.get("rat_morkoth")
-            var wreck = AbyssProcgenUtils.createDerelictAbyssalShip(system, variants!!.random())
+            var wreck = AbyssProcgenUtils.createDerelictShip(system, variants!!.random())
+            AbyssProcgenUtils.makeStoryPointRecoverable(wreck)
             loc = MathUtils.getRandomPointOnCircumference(loc, MathUtils.getRandomNumberInRange(100f, 200f))
             wreck.location.set(loc.x, loc.y)
 
@@ -275,7 +276,7 @@ class SeaOfTranquility() : BaseAbyssBiome() {
                 if (random.nextFloat() >= 0.5f) {
                     wreck = AbyssProcgenUtils.createRandomDerelictShip(system, "hegemony", isNoLarges = true)
                 } else {
-                    wreck = AbyssProcgenUtils.createRandomDerelictAbyssalShip(system, isNoLarges = true)
+                    wreck = AbyssProcgenUtils.createRandomDerelictShip(system, isNoLarges = true)
                 }
                 wreck.setLocation(loc.x, loc.y)
             }
@@ -287,7 +288,7 @@ class SeaOfTranquility() : BaseAbyssBiome() {
         if (morkothCell != null) {
             var loc = morkothCell.getRandomLocationInCell()
             var variants = Global.getSettings().hullIdToVariantListMap.get("rat_morkoth")
-            var wreck = AbyssProcgenUtils.createDerelictAbyssalShip(system, variants!!.random())
+            var wreck = AbyssProcgenUtils.createDerelictShip(system, variants!!.random())
             wreck.location.set(loc.x, loc.y)
         }*/
 
@@ -311,7 +312,7 @@ class SeaOfTranquility() : BaseAbyssBiome() {
             if (entityPick != "wreck") {
                 entity = AbyssProcgenUtils.spawnEntity(system, this, entityPick)
             } else {
-                entity = AbyssProcgenUtils.createRandomDerelictAbyssalShip(system, wreckFaction, isNoLarges = true)
+                entity = AbyssProcgenUtils.createRandomDerelictShip(system, wreckFaction, isNoLarges = true)
             }
 
             entity.setLocation(loc.x, loc.y)

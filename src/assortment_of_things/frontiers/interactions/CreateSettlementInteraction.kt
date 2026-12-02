@@ -9,7 +9,6 @@ import assortment_of_things.frontiers.SettlementManager
 import assortment_of_things.frontiers.submarkets.SettlementStoragePlugin
 import assortment_of_things.frontiers.ui.SiteSelectionPickerElement
 import assortment_of_things.misc.RATInteractionPlugin
-import assortment_of_things.misc.RATSettings
 import assortment_of_things.misc.getAndLoadSprite
 import com.fs.starfarer.api.Global
 import com.fs.starfarer.api.campaign.BaseCustomDialogDelegate
@@ -33,7 +32,7 @@ class CreateSettlementInteraction : RATInteractionPlugin() {
     lateinit var previousPlugin: InteractionDialogPlugin
     var selectedSite: SiteData? = null
 
-    var cost = 350000f * RATSettings.frontiersCostMult!!
+    var cost = 350000f * FrontiersUtils.getCostMult()
 
     override fun init() {
         visualPanel.showLargePlanet(interactionTarget as PlanetAPI)
@@ -145,7 +144,7 @@ class CreateSettlementInteraction : RATInteractionPlugin() {
                         var creditIcon = Global.getSettings().getAndLoadSprite("graphics/icons/frontiers/credit_icon.png")
                         var img2 = leftElement!!.beginImageWithText("graphics/icons/frontiers/credit_icon.png", 48f)
                         var income = ressource.getSpec().conditions.get(interactionTarget.market.conditions.find { ressource.getSpec().conditions.contains(it.id) }!!.id)
-                        var incomeString = Misc.getDGSCredits(income!!.toFloat())
+                        var incomeString = Misc.getDGSCredits(income!!.toFloat() * FrontiersUtils.getIncomeMult())
                         img2.addPara("The richness of this sites resource hotspot promises an estimated income of ${incomeString} credits per month from exports (without refinement).", 0f, Misc.getTextColor(), Misc.getHighlightColor(), "${incomeString}")
                         leftElement!!.addImageWithText(0f)
                     }

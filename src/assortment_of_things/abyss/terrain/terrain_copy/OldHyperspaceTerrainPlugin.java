@@ -1279,6 +1279,8 @@ public class OldHyperspaceTerrainPlugin extends OldBaseTiledTerrain { // impleme
 		float strikeDamage = crPerDep * strikeValue / suppliesPerDep;
 		if (strikeDamage < STORM_MIN_STRIKE_DAMAGE) strikeDamage = STORM_MIN_STRIKE_DAMAGE;
 		
+		if (Misc.isExtended()) strikeDamage *= Global.getSettings().getFloat("ext_environmentalDamageMult");
+		
 		float resistance = member.getStats().getDynamic().getValue(Stats.CORONA_EFFECT_MULT);
 		strikeDamage *= resistance;
 		

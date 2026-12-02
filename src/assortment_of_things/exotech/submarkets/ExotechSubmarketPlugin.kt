@@ -5,6 +5,7 @@ import assortment_of_things.exotech.intel.event.ExotechEventIntel
 import assortment_of_things.strings.RATItems
 import com.fs.starfarer.api.EveryFrameScript
 import com.fs.starfarer.api.Global
+import com.fs.starfarer.api.util.Misc
 import com.fs.starfarer.api.campaign.*
 import com.fs.starfarer.api.campaign.SubmarketPlugin.OnClickAction
 import com.fs.starfarer.api.campaign.SubmarketPlugin.PlayerEconomyImpactMode
@@ -113,11 +114,14 @@ class ExotechSubmarketPlugin : BaseSubmarketPlugin(), EveryFrameScript {
 
     override fun getTariff(): Float {
 
-        if (ExotechEventIntel.get() != null) {
-            if (ExotechEventIntel.get()!!.isStageActive(ExotechEventIntel.Stage.INDEBTED)) {
-                return 0.1f
-            }
+        var indebted = ExotechEventIntel.get()?.isStageActive(ExotechEventIntel.Stage.INDEBTED) == true
+
+        if (Misc.isExtended()) {
+            if (indebted) return 0.25f
+            return 0.4f
         }
+
+        if (indebted) return 0.1f
         return 0.3f
     }
 

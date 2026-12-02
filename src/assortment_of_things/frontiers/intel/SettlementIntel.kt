@@ -1,7 +1,7 @@
 package assortment_of_things.frontiers.intel
 
 import assortment_of_things.frontiers.SettlementData
-import assortment_of_things.misc.RATSettings
+import assortment_of_things.frontiers.FrontiersUtils
 import com.fs.starfarer.api.Global
 import com.fs.starfarer.api.campaign.SectorEntityToken
 import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin
@@ -45,7 +45,7 @@ class SettlementIntel(var settlement: SettlementData) : BaseIntelPlugin() {
     override fun createSmallDescription(info: TooltipMakerAPI?, width: Float, height: Float) {
         info!!.addSpacer(10f)
 
-        var income = settlement.stats.income.modifiedValue * RATSettings.frontiersIncomeMult!!
+        var income = settlement.stats.income.modifiedValue * FrontiersUtils.getIncomeMult()
         var incomeString = Misc.getDGSCredits(income)
         info.addPara("The settlement is located on ${settlement.primaryPlanet.name} within the ${settlement.primaryPlanet.starSystem.nameWithNoType} system. " +
                 "It makes an income of $incomeString credits per month.", 0f,

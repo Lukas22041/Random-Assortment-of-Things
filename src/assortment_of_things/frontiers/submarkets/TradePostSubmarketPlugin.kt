@@ -1,5 +1,6 @@
 package assortment_of_things.frontiers.submarkets
 
+import assortment_of_things.frontiers.FrontiersUtils
 import com.fs.starfarer.api.Global
 import com.fs.starfarer.api.campaign.FactionAPI.ShipPickMode
 import com.fs.starfarer.api.campaign.FactionDoctrineAPI
@@ -10,6 +11,7 @@ import com.fs.starfarer.api.impl.campaign.ids.Factions
 import com.fs.starfarer.api.impl.campaign.ids.FleetTypes
 import com.fs.starfarer.api.impl.campaign.ids.Tags
 import com.fs.starfarer.api.impl.campaign.submarkets.BaseSubmarketPlugin
+import com.fs.starfarer.api.util.Misc
 import org.lazywizard.lazylib.MathUtils
 import java.util.*
 
@@ -72,7 +74,7 @@ class TradePostSubmarketPlugin : BaseSubmarketPlugin() {
     }
 
     override fun getTariff(): Float {
-        return 0.2f
+        return FrontiersUtils.getTradePostTariff()
     }
 
     fun addCommodities() {
@@ -88,7 +90,8 @@ class TradePostSubmarketPlugin : BaseSubmarketPlugin() {
 
         for ((com, amount) in commodities) {
             var spec = Global.getSettings().getCommoditySpec(com)
-            cargo.addCommodity(com, MathUtils.getRandomNumberInRange(amount * 0.33f, amount))
+            var mult = BaseSubmarketPlugin.getCommodityAvailabilityMult(market, submarket, com)
+            cargo.addCommodity(com, MathUtils.getRandomNumberInRange(amount * 0.33f, amount) * mult)
             var data = market.getCommodityData(com)
             data.playerDemandPriceMod.modifyFlat("price", spec.basePrice)
             data.playerSupplyPriceMod.modifyFlat("price", spec.basePrice)
@@ -98,10 +101,15 @@ class TradePostSubmarketPlugin : BaseSubmarketPlugin() {
     override fun addShips(factionId: String?, combat: Float, freighter: Float, tanker: Float, transport: Float, liner: Float, utility: Float, qualityOverride: Float?, qualityMod: Float,
                           modeOverride: ShipPickMode?, doctrineOverride: FactionDoctrineAPI?, maxShipSize: Int) {
 
+        var quality = qualityOverride
+        if (quality != null && Misc.isExtended()) {
+            quality += Global.getSettings().getFloat("ext_shipForSaleQualityMod")
+        }
+
         val params = FleetParamsV3(null,
             Global.getSector().playerFleet.locationInHyperspace,
             factionId,
-            qualityOverride,  // qualityOverride
+            quality,  // qualityOverride
             FleetTypes.PATROL_LARGE,
             combat,  // combatPts
             freighter,  // freighterPts
@@ -128,8 +136,8 @@ class TradePostSubmarketPlugin : BaseSubmarketPlugin() {
         params.doctrineOverride = doctrineOverride
         val fleet = FleetFactoryV3.createFleet(params)
         if (fleet != null) {
-            val p = 0.5f
-            //p = 1f;
+            var p = 0.5f
+            if (Misc.isExtended()) p *= Global.getSettings().getFloat("ext_shipForSaleFraction")
             for (member in fleet.fleetData.membersListCopy) {
                 if (itemGenRandom.nextFloat() > p) continue
                 if (member.hullSpec.hasTag(Tags.NO_SELL)) continue

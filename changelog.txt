@@ -1,3 +1,26 @@
+Version 3.5.0
+Not Save Compatible
+
+General Changes:
+
+- Abyssal wrecks no longer have the "Abyssal Crew Conversion" recovery option, since automated ships are now recoverable by default.
+- Fixed the abyssal map fog not working correctly
+
+Survival-mode only changes:
+
+- Settlements:
+--> Founding a settlement and building facilities costs twice as much, and facilities take 50% longer to build.
+--> Settlement income is reduced to 33%.
+--> The custom production budget is tripled.
+--> The Stockpile facility reduces storage fees to 33% instead of 0%, and produces less supplies
+--> The Specialised Training facility only produces 20% of the crew and marines.
+--> The Trade Post facility has a 30% tariff instead of 10%
+- Exotech submarket tariff is increased to 40%, or 25% once the "indebted" event stage is reached.
+- The Orbital Assembly Station custom production budget is increased to 900.000 credits.
+- Abyssal survey data is no longer affected by survivals reduced salvage drops.
+
+
+
 Version 3.4.1
 
 - Fixed a crash with the neural shard background

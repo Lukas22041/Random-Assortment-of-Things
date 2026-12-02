@@ -1,5 +1,6 @@
 package assortment_of_things.frontiers.plugins.facilities
 
+import assortment_of_things.frontiers.FrontiersUtils
 import com.fs.starfarer.api.Global
 import com.fs.starfarer.api.campaign.CargoAPI
 import com.fs.starfarer.api.impl.campaign.ids.Commodities
@@ -38,7 +39,7 @@ class SpecialisedTrainingFacility : BaseSettlementFacility() {
     fun addCrew(current: CargoAPI, cargo: CargoAPI) {
         var max = 250f
 
-        var amount = MathUtils.getRandomNumberInRange(30f, 80f)
+        var amount = MathUtils.getRandomNumberInRange(30f, 80f) * FrontiersUtils.getTrainingOutputMult()
 
         var inCargo = current.getCommodityQuantity(Commodities.CREW)
         var availableSpace = max - inCargo
@@ -51,7 +52,7 @@ class SpecialisedTrainingFacility : BaseSettlementFacility() {
     fun addMarines(current: CargoAPI, cargo: CargoAPI) {
         var max = 250f
 
-        var amount = MathUtils.getRandomNumberInRange(20f, 50f)
+        var amount = MathUtils.getRandomNumberInRange(20f, 50f) * FrontiersUtils.getTrainingOutputMult()
 
         var inCargo = current.getCommodityQuantity(Commodities.MARINES)
         var availableSpace = max - inCargo

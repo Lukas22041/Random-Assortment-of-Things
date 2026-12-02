@@ -56,11 +56,11 @@ abstract class BaseSettlementFacility() {
     }
 
     open fun getCost() : Float {
-        return getSpec().cost
+        return getSpec().cost * FrontiersUtils.getCostMult()
     }
 
     open fun getBuildTime() : Int {
-        return getSpec().buildTime
+        return (getSpec().buildTime * FrontiersUtils.getBuildTimeMult()).toInt()
     }
 
 

@@ -1,7 +1,7 @@
 package assortment_of_things.abyss.boss
 
 import assortment_of_things.abyss.AbyssUtils
-import assortment_of_things.abyss.misc.AbyssTags
+import assortment_of_things.abyss.procgen.AbyssProcgenUtils
 import assortment_of_things.misc.RATInteractionPlugin
 import assortment_of_things.misc.VignettePanelPlugin
 import assortment_of_things.misc.getAndLoadSprite
@@ -169,8 +169,7 @@ class GenesisInteraction : RATInteractionPlugin() {
         val entity = BaseThemeGenerator.addSalvageEntity(Random(), interactionTarget.starSystem, Entities.WRECK, Factions.NEUTRAL, params) as CustomCampaignEntityAPI
 
         entity.location.set(Vector2f(interactionTarget.location))
-        entity.addTag(AbyssTags.ABYSS_WRECK)
-        entity.addTag("Dont_Show_Salvage_Option")
+        AbyssProcgenUtils.makeStoryPointRecoverable(entity)
         entity.makeImportant("")
         entity.setDiscoverable(null)
         entity.setSensorProfile(null)
@@ -182,8 +181,7 @@ class GenesisInteraction : RATInteractionPlugin() {
 
         var loc = MathUtils.getRandomPointOnCircumference(interactionTarget.location, 100f)
         entity.location.set(loc)
-        entity.addTag(AbyssTags.ABYSS_WRECK)
-        entity.addTag("Dont_Show_Salvage_Option")
+        AbyssProcgenUtils.makeStoryPointRecoverable(entity)
         entity.makeImportant("")
         entity.setDiscoverable(null)
         entity.setSensorProfile(null)

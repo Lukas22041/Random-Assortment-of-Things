@@ -161,6 +161,7 @@ class AbyssalResearchComplexInteraction : RATInteractionPlugin() {
             drop = DropData()
             drop.chances = 3
             drop.group = "rat_abyss_transmitter"
+            drop.unaffectedByExtMode = true
             dropRandom.add(drop)
 
             drop = DropData()

@@ -1,5 +1,6 @@
 package assortment_of_things.frontiers.plugins.facilities
 
+import assortment_of_things.frontiers.FrontiersUtils
 import assortment_of_things.frontiers.ui.SettlementCustomProduction
 import assortment_of_things.misc.RATInteractionPlugin
 import com.fs.starfarer.api.campaign.InteractionDialogAPI
@@ -8,14 +9,19 @@ import com.fs.starfarer.api.util.Misc
 
 class ShipyardFacility : BaseSettlementFacility() {
 
-    var budget = 350000f
-    var budgetPerMonth = 20000f
+    fun getBudget() : Float {
+        return 350000f * FrontiersUtils.getProductionBudgetMult()
+    }
+
+    fun getBudgetPerMonth() : Float {
+        return 20000f * FrontiersUtils.getProductionBudgetMult()
+    }
 
     override fun apply() {
-        settlement.stats.maxProductionBudget.modifyFlat("shipyard", budget)
-        settlement.stats.productionBudgetPerMonth.modifyFlat("shipyard", budgetPerMonth)
+        settlement.stats.maxProductionBudget.modifyFlat("shipyard", getBudget())
+        settlement.stats.productionBudgetPerMonth.modifyFlat("shipyard", getBudgetPerMonth())
 
-        settlement.currentProductionBudget += budgetPerMonth
+        settlement.currentProductionBudget += getBudgetPerMonth()
     }
 
     override fun unapply() {
@@ -24,8 +30,8 @@ class ShipyardFacility : BaseSettlementFacility() {
     }
 
     override fun addDescriptionToTooltip(tooltip: TooltipMakerAPI) {
-        var budgetString = Misc.getDGSCredits(budget)
-        var budgetPerMonthString = Misc.getDGSCredits(budgetPerMonth)
+        var budgetString = Misc.getDGSCredits(getBudget())
+        var budgetPerMonthString = Misc.getDGSCredits(getBudgetPerMonth())
         tooltip.addPara("Constructs the infrastructure to enable custom production orders for ship hulls. " +
                 "The orders have a maxmimum budget of $budgetString credits. Every month the budget recovers by $budgetPerMonthString credits. " +
                 "\n\nIncreases in the production budget stack with those from other facilities. Production costs 20%% more than through other means.", 0f,

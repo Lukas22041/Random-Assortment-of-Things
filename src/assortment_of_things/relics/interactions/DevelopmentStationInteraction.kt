@@ -58,6 +58,7 @@ class DevelopmentStationInteraction : RATInteractionPlugin() {
                 drop = SalvageEntityGenDataSpec.DropData()
                 drop.chances = 1
                 drop.group = "relics_guaranteed_alt"
+                drop.unaffectedByExtMode = true
                 dropRandom.add(drop)
 
                 drop = SalvageEntityGenDataSpec.DropData()

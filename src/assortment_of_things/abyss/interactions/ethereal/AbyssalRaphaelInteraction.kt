@@ -309,6 +309,17 @@ class AbyssalRaphaelInteraction : RATInteractionPlugin() {
 
     protected fun getDmodsForCondition(condition: ShipCondition): Int {
         if (condition == ShipCondition.PRISTINE) return 0
+
+        if (Misc.isExtended() && Global.getSettings().getBoolean("ext_reduceDerelictQuality")) {
+            when (condition) {
+                ShipCondition.GOOD -> return 1
+                ShipCondition.AVERAGE -> return 2 + random.nextInt(2)
+                ShipCondition.BATTERED -> return 3 + random.nextInt(3)
+                ShipCondition.WRECKED -> return 4 + random.nextInt(2)
+                else -> null
+            }
+        }
+
         when (condition) {
             ShipCondition.GOOD -> return 1
             ShipCondition.AVERAGE -> return 1 + random.nextInt(2)

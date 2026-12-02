@@ -41,6 +41,16 @@
 	"drop_prob_officer_rat_neuro_core":0,
 	"drop_prob_officer_rat_exo_processor":0,
 
+	# Survival mode, settlements
+	"ext_rat_frontiersCostMult":2, # founding and facility costs
+	"ext_rat_frontiersBuildTimeMult":1.5,
+	"ext_rat_frontiersIncomeMult":0.33,
+	"ext_rat_frontiersProductionBudgetMult":3,
+	"ext_rat_frontiersStockpileStorageFeeMult":0.33, # fraction of storage fees left with a Stockpile, 0 in normal mode
+	"ext_rat_frontiersStockpileOutputMult":0.25, # supplies, fuel and heavy machinery gathered by the Stockpile
+	"ext_rat_frontiersTrainingOutputMult":0.2, # crew and marines from Specialised Training
+	"ext_rat_frontiersTradePostTariff":0.3,
+
 	"graphics":{
 		
 		"blueprint_packages":{

@@ -4,7 +4,9 @@ import assortment_of_things.frontiers.data.*
 import assortment_of_things.frontiers.plugins.facilities.BaseSettlementFacility
 import assortment_of_things.frontiers.plugins.modifiers.BaseSettlementModifier
 import com.fs.starfarer.api.Global
+import assortment_of_things.misc.RATSettings
 import com.fs.starfarer.api.campaign.PlanetAPI
+import com.fs.starfarer.api.util.Misc
 import com.fs.starfarer.api.util.WeightedRandomPicker
 import org.lazywizard.lazylib.MathUtils
 
@@ -35,6 +37,64 @@ object FrontiersUtils {
     }
 
     fun hasSettlement() = getFrontiersData().activeSettlement != null
+
+    fun getCostMult() : Float {
+        var mult = RATSettings.frontiersCostMult!!
+        if (Misc.isExtended()) {
+            mult *= Global.getSettings().getFloat("ext_rat_frontiersCostMult")
+        }
+        return mult
+    }
+
+    fun getBuildTimeMult() : Float {
+        if (Misc.isExtended()) {
+            return Global.getSettings().getFloat("ext_rat_frontiersBuildTimeMult")
+        }
+        return 1f
+    }
+
+    fun getIncomeMult() : Float {
+        var mult = RATSettings.frontiersIncomeMult!!
+        if (Misc.isExtended()) {
+            mult *= Global.getSettings().getFloat("ext_rat_frontiersIncomeMult")
+        }
+        return mult
+    }
+
+    fun getProductionBudgetMult() : Float {
+        if (Misc.isExtended()) {
+            return Global.getSettings().getFloat("ext_rat_frontiersProductionBudgetMult")
+        }
+        return 1f
+    }
+
+    fun getStockpileStorageFeeMult() : Float {
+        if (Misc.isExtended()) {
+            return Global.getSettings().getFloat("ext_rat_frontiersStockpileStorageFeeMult")
+        }
+        return 0f
+    }
+
+    fun getStockpileOutputMult() : Float {
+        if (Misc.isExtended()) {
+            return Global.getSettings().getFloat("ext_rat_frontiersStockpileOutputMult")
+        }
+        return 1f
+    }
+
+    fun getTrainingOutputMult() : Float {
+        if (Misc.isExtended()) {
+            return Global.getSettings().getFloat("ext_rat_frontiersTrainingOutputMult")
+        }
+        return 1f
+    }
+
+    fun getTradePostTariff() : Float {
+        if (Misc.isExtended()) {
+            return Global.getSettings().getFloat("ext_rat_frontiersTradePostTariff")
+        }
+        return 0.2f
+    }
 
     fun getSettlementData() : SettlementData {
         return getFrontiersData().activeSettlement!!

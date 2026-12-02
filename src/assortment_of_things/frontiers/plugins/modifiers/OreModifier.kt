@@ -18,11 +18,14 @@ open class OreModifier() : BaseSettlementModifier() {
         4 to 7500,
         5 to 10000)
 
+    fun getBudget() : Int {
+        var budget = budgetPerMonth.get(getTier())!!.toFloat()
+        if (getID() == "rareore") budget *= 1.5f
+        return (budget * FrontiersUtils.getProductionBudgetMult()).toInt()
+    }
+
     override fun getDescription(tooltip: TooltipMakerAPI) {
-        var budget = budgetPerMonth.get(getTier())!!
-        if (getID() == "rareore") {
-            budget = (budget * 1.5f).toInt()
-        }
+        var budget = getBudget()
         tooltip.addPara("${getName()}:\n" +
                 "${getName()} can be mined within this location. A site with ${getName().lowercase()} will increase the monthly custom production budget by ${budget} credits if a refinery is build.",
             0f, Misc.getTextColor(), Misc.getHighlightColor(), "${getName()}", "$budget")
@@ -31,11 +34,7 @@ open class OreModifier() : BaseSettlementModifier() {
 
     override fun reportEconomyMonthEnd() {
         if (settlement.hasFacility("refinery")) {
-            var budget = budgetPerMonth.get(getTier())!!
-            if (getID() == "rareore") {
-                budget = (budget * 1.5f).toInt()
-            }
-            settlement.stats.productionBudgetPerMonth.modifyFlat("ore", budget.toFloat())
+            settlement.stats.productionBudgetPerMonth.modifyFlat("ore", getBudget().toFloat())
         }
         else {
             settlement.stats.productionBudgetPerMonth.unmodify("ore")

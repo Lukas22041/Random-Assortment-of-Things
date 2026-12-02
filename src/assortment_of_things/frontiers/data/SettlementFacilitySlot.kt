@@ -3,7 +3,6 @@ package assortment_of_things.frontiers.data
 import assortment_of_things.frontiers.FrontiersUtils
 import assortment_of_things.frontiers.SettlementData
 import assortment_of_things.frontiers.plugins.facilities.BaseSettlementFacility
-import assortment_of_things.misc.RATSettings
 import com.fs.starfarer.api.Global
 import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin
 import com.fs.starfarer.api.impl.campaign.intel.BaseIntelPlugin
@@ -96,7 +95,7 @@ class SettlementFacilitySlot(var data: SettlementData) {
         var plugin = getPlugin()
 
         if (isBuilding) {
-            var cost = plugin!!.getCost() * RATSettings.frontiersCostMult!!
+            var cost = plugin!!.getCost()
 
             Global.getSector().playerFleet.cargo.credits.add(cost)
             var formated = Misc.getDGSCredits(cost)

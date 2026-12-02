@@ -258,7 +258,7 @@ class SettlementManagementScreen(var data: SettlementData, var dialogPlugin: Set
 
             var resource = FrontiersUtils.getRessource(data)
 
-            var income = data.stats.income.modifiedValue * RATSettings.frontiersIncomeMult!!
+            var income = data.stats.income.modifiedValue * FrontiersUtils.getIncomeMult()
             var incomeString = Misc.getDGSCredits(income)
 
             tooltip.addPara("A small settlement established on ${data.primaryPlanet.name}.", 0f)
@@ -286,6 +286,12 @@ class SettlementManagementScreen(var data: SettlementData, var dialogPlugin: Set
             for (stat in incomeStat.multMods) {
                 var value = "+${stat.value.value}x"
                 tooltip.addPara("${stat.value.desc}: $value", 0f, Misc.getTextColor(), Misc.getHighlightColor(), "$value")
+            }
+
+            var incomeMult = FrontiersUtils.getIncomeMult()
+            if (incomeMult != 1f) {
+                var percent = Math.round(incomeMult * 100f)
+                tooltip.addPara("Income multiplier: $percent%%", 0f, Misc.getTextColor(), Misc.getHighlightColor(), "$percent%")
             }
 
            /* if (resource != null) {
@@ -316,7 +322,7 @@ class SettlementManagementScreen(var data: SettlementData, var dialogPlugin: Set
                 var creditIcon = Global.getSettings().getAndLoadSprite("graphics/icons/frontiers/credit_icon.png")
                 var img2 = tooltip!!.beginImageWithText("graphics/icons/frontiers/credit_icon.png", 48f)
                 var income = resource.getSpec().conditions.get(resource.conditionId)
-                var incomeString = Misc.getDGSCredits(income!!.toFloat())
+                var incomeString = Misc.getDGSCredits(income!!.toFloat() * FrontiersUtils.getIncomeMult())
                 img2.addPara("The richness of this sites resource hotspot promises an estimated income of ${incomeString} credits per month from exports (without refinement).", 0f, Misc.getTextColor(), Misc.getHighlightColor(), "${incomeString}")
                 tooltip!!.addImageWithText(0f)
             }
@@ -423,7 +429,7 @@ class SettlementManagementScreen(var data: SettlementData, var dialogPlugin: Set
         var plugins = FrontiersUtils.getAllFacilityPlugins()
             .filter { plugin -> data.facilitySlots.none { facilities -> facilities.facilityID == plugin.getID() } && plugin.getID() != "landing_pad" }
 
-        plugins = plugins.sortedByDescending { it.canBeBuild() && (it.getCost() * RATSettings.frontiersCostMult!!) <= Global.getSector().playerFleet.cargo.credits.get() }
+        plugins = plugins.sortedByDescending { it.canBeBuild() && it.getCost() <= Global.getSector().playerFleet.cargo.credits.get() }
 
         for (plugin in plugins) {
             plugin.settlement = data
@@ -476,7 +482,7 @@ class SettlementManagementScreen(var data: SettlementData, var dialogPlugin: Set
 
                 var inner = innerElement
 
-                var cost = plugin.getCost() * RATSettings.frontiersCostMult!!
+                var cost = plugin.getCost()
                 var costString = Misc.getDGSCredits(cost)
 
                 inner.addSpacer(6f)
