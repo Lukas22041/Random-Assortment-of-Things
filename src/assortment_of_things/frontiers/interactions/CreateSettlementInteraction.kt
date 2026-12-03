@@ -11,6 +11,7 @@ import assortment_of_things.frontiers.ui.SiteSelectionPickerElement
 import assortment_of_things.misc.RATInteractionPlugin
 import assortment_of_things.misc.getAndLoadSprite
 import com.fs.starfarer.api.Global
+import com.fs.starfarer.api.campaign.CampaignEventListener;
 import com.fs.starfarer.api.campaign.BaseCustomDialogDelegate
 import com.fs.starfarer.api.campaign.CustomDialogDelegate
 import com.fs.starfarer.api.campaign.InteractionDialogPlugin
@@ -328,6 +329,11 @@ class CreateSettlementInteraction : RATInteractionPlugin() {
                 dialog.plugin = newPlugin
                 dialog.interactionTarget = settlementDelegate
                 newPlugin.init(dialog)
+
+                for (listener in Global.getSector().allListeners) {
+                    listener.reportPlayerClosedMarket(data.primaryPlanet.market)
+                    listener.reportPlayerOpenedMarket(data.settlementEntity.market)
+                }
             }
         }
 
